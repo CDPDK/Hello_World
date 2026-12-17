@@ -1,139 +1,298 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f8ff">
-    <meta name="description" content="佳脑源团队与产品介绍。">
-    <title>佳脑源</title>
-    <style>
-      :root {
-        color-scheme: light;
-        font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
-        background: #f4f8ff;
-        color: #102f58;
-        font-synthesis: none;
-        text-rendering: optimizeLegibility;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-      }
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <meta name="description" content="认识佳脑源 Neurogin NR01 脑电采集头环，探索日常脑状态记录、报告与练习。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Neurogin NR01 | 佳脑源</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      color: #173238;
+      background: #f7faf9;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #e08b42; outline-offset: 4px; }
+    section[id] { scroll-margin-top: 150px; }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+    .site-header { position: sticky; top: 0; z-index: 10; background: rgba(247, 250, 249, .96); border-bottom: 1px solid #dce8e5; }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; background: #176f70; color: white; font-size: 19px; font-weight: 700; }
+    .brand-name { font-size: 16px; font-weight: 750; line-height: 1.15; }
+    .brand-name small { display: block; margin-top: 3px; color: #5a7778; font-size: 10px; letter-spacing: .13em; }
+    .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 24px; }
+    .nav a { font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .nav a:hover, .footer-nav a:hover { color: #198080; }
+    .nav span { color: #718887; font-weight: 500; }
+    .hero { padding: 48px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 5%; }
+    .eyebrow { margin: 0 0 18px; color: #187c7a; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 20px; font-size: clamp(2.6rem, 5vw, 4.7rem); line-height: 1.16; letter-spacing: -.05em; }
+    h1 span { display: block; margin-top: 12px; color: #59807e; font-size: .43em; line-height: 1.35; letter-spacing: -.02em; }
+    .intro { max-width: 530px; color: #526d6d; font-size: 16px; line-height: 1.9; }
+    .english { display: block; margin-top: 8px; color: #637d7d; font-size: .9em; line-height: 1.7; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border: 1px solid #176f70; border-radius: 99px; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .button-primary { background: #176f70; color: #fff; }
+    .button:hover { background: #dcefeb; color: #173238; }
+    .hero-image { overflow: hidden; border-radius: 24px; background: #e8efec; }
+    .hero-image img { width: 100%; height: clamp(390px, 42vw, 570px); object-fit: cover; object-position: center 52%; }
+    .figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; padding-top: 25px; border-top: 1px solid #d9e7e4; }
+    .figures strong { display: block; font-size: clamp(1.3rem, 2.4vw, 2rem); letter-spacing: -.04em; }
+    .figures span { color: #66807e; font-size: 11px; line-height: 1.5; }
+    .section { padding: 100px 0; }
+    .section-heading { max-width: 700px; margin-bottom: 42px; }
+    h2 { margin-bottom: 14px; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.22; letter-spacing: -.04em; }
+    .section-heading p, .copy { color: #58716f; line-height: 1.8; }
+    .capabilities { background: #eaf3f0; }
+    .feature-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px; }
+    .feature-image { overflow: hidden; min-height: 420px; border-radius: 20px; background: #dcece8; }
+    .feature-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 50%; }
+    .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .feature { min-width: 0; padding: 25px; border: 1px solid #d8e9e3; border-radius: 18px; background: #f9fcfb; }
+    .feature .number { display: block; margin-bottom: 14px; color: #3d9b91; font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+    .feature h3 { margin-bottom: 8px; font-size: 18px; }
+    .feature p { margin-bottom: 0; color: #617b78; font-size: 13px; line-height: 1.65; }
+    .workflow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
+    .steps { display: grid; gap: 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li { position: relative; padding: 0 0 24px 52px; counter-increment: step; }
+    .steps li::before { content: "0" counter(step); position: absolute; left: 0; top: 0; color: #278b83; font-size: 13px; font-weight: 800; }
+    .steps h3 { margin-bottom: 5px; font-size: 18px; }
+    .steps p { margin: 0; color: #617b78; font-size: 14px; line-height: 1.7; }
+    .workflow-images { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; }
+    .workflow-images img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 18px; background: #eaf3f0; }
+    .workflow-images img:last-child { transform: translateY(28px); }
+    .use-cases { background: #f0f5f4; }
+    .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .case { overflow: hidden; border-radius: 20px; background: white; }
+    .case img { width: 100%; height: 320px; object-fit: cover; }
+    .case-study img { object-position: center bottom; }
+    .case-work img { object-position: center 56%; }
+    .case-copy { padding: 28px; }
+    .case-copy h3 { margin-bottom: 8px; font-size: 23px; }
+    .case-copy p { margin-bottom: 0; color: #617b78; line-height: 1.7; }
+    .context-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .context-strip img { width: 100%; height: 180px; object-fit: cover; object-position: center bottom; border-radius: 16px; }
+    .spec-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 45px; align-items: start; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; line-height: 1.6; }
+    caption { padding-bottom: 15px; color: #5b7774; text-align: left; }
+    th, td { padding: 14px 12px; border-bottom: 1px solid #dce8e5; vertical-align: top; }
+    th { width: 38%; color: #355a58; font-weight: 700; }
+    td { color: #405d5a; }
+    .spec-image { width: 100%; height: auto; border: 1px solid #dce8e5; border-radius: 18px; }
+    .closing { padding: 0 0 80px; }
+    .closing-inner { display: grid; grid-template-columns: 1fr 250px; gap: 30px; align-items: center; overflow: hidden; padding: 45px 55px; border-radius: 24px; background: #183e40; color: white; }
+    .closing h2 { margin-bottom: 10px; }
+    .closing p { margin-bottom: 0; color: #c1d9d3; line-height: 1.8; }
+    .closing img { width: 100%; height: 190px; object-fit: cover; object-position: center 52%; border-radius: 16px; }
+    footer { padding: 28px 0 36px; border-top: 1px solid #dce8e5; color: #607a77; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+    .footer-nav a { text-decoration: none; }
+    @media (max-width: 850px) {
+      .header-inner { padding-block: 14px; flex-wrap: wrap; gap: 12px; }
+      .nav { justify-content: flex-start; gap: 8px 18px; }
+      .hero-grid, .workflow-grid { gap: 28px; }
+      .feature-layout { grid-template-columns: 1fr; }
+      .feature-image { min-height: 300px; max-height: 380px; }
+      .spec-layout { grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 32px, 520px); }
+      .header-inner { display: block; padding-block: 10px; }
+      .brand-mark { width: 29px; height: 29px; font-size: 16px; }
+      .brand-name { font-size: 14px; }
+      .brand-name small { font-size: 9px; }
+      .nav { margin-top: 10px; gap: 6px 12px; }
+      .nav a { font-size: 11px; }
+      .hero { padding: 38px 0 48px; }
+      .hero-grid, .workflow-grid, .case-grid, .spec-layout, .closing-inner { grid-template-columns: 1fr; }
+      .hero-image { grid-row: 2; }
+      .hero-image img { height: auto; aspect-ratio: 1.3; object-position: center 36%; }
+      .figures { margin-top: 24px; }
+      .figures strong { font-size: 1.4rem; }
+      .section { padding: 70px 0; }
+      .section-heading { margin-bottom: 30px; }
+      .feature { padding: 18px; }
+      .feature h3 { font-size: 16px; }
+      .feature-image { min-height: 260px; }
+      .workflow-images img:last-child { transform: none; }
+      .case img { height: 260px; }
+      .context-strip img { height: 120px; }
+      .spec-image { max-width: 300px; margin: 0 auto; }
+      th, td { padding: 12px 6px; font-size: 13px; overflow-wrap: anywhere; }
+      .closing-inner { padding: 30px; }
+      .closing img { height: 180px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#product" aria-label="佳脑源 Neurogin NR01 首页">
+        <span class="brand-mark" aria-hidden="true">n</span>
+        <span class="brand-name">佳脑源 <small lang="en">NEUROGIN NR01</small></span>
+      </a>
+      <nav class="nav" aria-label="主要导航 Main navigation">
+        <a href="#product">产品 <span lang="en">Product</span></a>
+        <a href="#capabilities">特点 <span lang="en">Features</span></a>
+        <a href="#workflow">使用 <span lang="en">How it works</span></a>
+        <a href="#use-cases">场景 <span lang="en">Use cases</span></a>
+        <a href="#specifications">规格 <span lang="en">Specs</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="product">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow" lang="en">Neurogin NR01 · EEG headband</p>
+          <h1>读懂当下，<br>找到自己的节奏。<span lang="en">A little more insight into your everyday.</span></h1>
+          <p class="intro">佳脑源 Neurogin NR01 脑电采集头环，让日常脑状态记录融入学习与工作。轻巧佩戴，连接手机，从一次简单的记录开始。
+            <span class="english" lang="en">A lightweight EEG headband for everyday check-ins, reflection and practice, wherever your day takes you.</span>
+          </p>
+          <div class="actions">
+            <a class="button button-primary" href="#capabilities">探索产品 Explore NR01 →</a>
+            <a class="button" href="#specifications">查看规格 Specifications</a>
+          </div>
+          <div class="figures" aria-label="产品关键数据 Key figures">
+            <div><strong>512Hz</strong><span>采样率<br><span lang="en">Sampling rate</span></span></div>
+            <div><strong>85g</strong><span>整机净重<br><span lang="en">Net weight</span></span></div>
+            <div><strong>≈15h</strong><span>连续续航<br><span lang="en">Battery life</span></span></div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <picture>
+            <source media="(max-width: 600px)" srcset="assets/1a506419c0c16d5b6ee878d0beff8134.png" width="321" height="321">
+            <img src="assets/7288b7ff5e0a59b693dd612bf474cb67.jpg" width="2217" height="2956" alt="Neurogin NR01 脑电采集头环" fetchpriority="high">
+          </picture>
+        </div>
+      </div>
+    </section>
 
-      * {
-        box-sizing: border-box;
-      }
+    <section class="section capabilities" id="capabilities">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow" lang="en">Designed for the everyday</p>
+          <h2>用心设计，轻松融入日常。</h2>
+          <p>从信号采集到手机连接，NR01 将所需功能集于轻巧的头环之中。<span class="english" lang="en">Thoughtful hardware for capturing signals and connecting to your phone.</span></p>
+        </div>
+        <div class="feature-layout">
+          <div class="feature-image"><img src="assets/2a04b1b62867468882979cc9db73b5f4.png" width="2971" height="5061" loading="lazy" alt="NR01 脑电头环产品与功能介绍"></div>
+          <div class="feature-grid">
+            <article class="feature"><span class="number">01 / SIGNAL</span><h3>512Hz 双通道采集</h3><p>同步双通道，1–40Hz 信号带宽，输入阻抗 &gt;100 MΩ。<br><span lang="en">Synchronized dual channels, 1–40Hz bandwidth.</span></p></article>
+            <article class="feature"><span class="number">02 / CONTACT</span><h3>Ag/AgCl 干电极</h3><p>搭配织物头带，轻巧佩戴，整机净重 85g。<br><span lang="en">Dry electrodes and an 85g lightweight design.</span></p></article>
+            <article class="feature"><span class="number">03 / CONNECT</span><h3>BLE 5.3 连接</h3><p>通过微信小程序使用，兼容 iOS 与 Android。<br><span lang="en">Works with the WeChat mini program on iOS and Android.</span></p></article>
+            <article class="feature"><span class="number">04 / POWER</span><h3>为日常准备</h3><p>300mAh 电池，约 15 小时续航，USB-C 充电。<br><span lang="en">Approximately 15 hours of use, with USB-C charging.</span></p></article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      body {
-        min-width: 320px;
-        margin: 0;
-        background:
-          radial-gradient(ellipse at 50% -16rem, #dceeff 0, transparent 38rem),
-          #f4f8ff;
-      }
+    <section class="section" id="workflow">
+      <div class="wrap workflow-grid">
+        <div>
+          <p class="eyebrow" lang="en">A simple daily rhythm</p>
+          <h2>记录、了解，再出发。</h2>
+          <p class="copy">把观察自己的时间留给每天。<span class="english" lang="en">Make a little space for reflection in your day.</span></p>
+          <ol class="steps">
+            <li><h3>每日记录 <span lang="en">/ Check in</span></h3><p>佩戴头环，通过手机小程序开始一次日常记录。<br><span lang="en">Put on the headband and start a check-in on your phone.</span></p></li>
+            <li><h3>查看报告 <span lang="en">/ Review</span></h3><p>查看脑状态报告，了解当下的记录。<br><span lang="en">Explore your report and reflect on the results.</span></p></li>
+            <li><h3>调整安排 <span lang="en">/ Adjust</span></h3><p>结合自己的感受，安排学习、工作与休息。<br><span lang="en">Consider your report alongside how you feel when planning your day.</span></p></li>
+            <li><h3>持续练习 <span lang="en">/ Practice</span></h3><p>尝试小程序中的练习，保持日常观察。<br><span lang="en">Try the mini program's exercises and keep checking in.</span></p></li>
+          </ol>
+        </div>
+        <div class="workflow-images">
+          <img src="assets/245182993890fc90d1837bb2c5a7372f.png" width="864" height="1536" loading="lazy" alt="佩戴 Neurogin 头环及配套小程序界面展示">
+          <img src="assets/6ce53dfb27005036361c2f7c96d3983e.png" width="2475" height="4401" loading="lazy" alt="脑状态报告与日常记录流程示意">
+        </div>
+      </div>
+    </section>
 
-      header {
-        display: grid;
-        min-height: 172px;
-        place-items: center;
-        padding: 40px 24px 32px;
-      }
+    <section class="section use-cases" id="use-cases">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow" lang="en">For the moments that matter</p>
+          <h2>学习与工作，各有节奏。</h2>
+          <p>无论是准备学习还是规划工作，让记录成为了解自己的一个起点。<span class="english" lang="en">Whether you're studying or working, start with a moment of reflection.</span></p>
+        </div>
+        <div class="case-grid">
+          <article class="case case-study">
+            <img src="assets/2ad94676aacd61c95f9cde584d77e927.png" width="2476" height="4401" loading="lazy" alt="学生在书桌前学习的场景">
+            <div class="case-copy"><p class="eyebrow" lang="en">01 / Study</p><h3>给学习留一点觉察</h3><p>学习前记录状态，结合报告与自身感受，安排学习和休息。<span class="english" lang="en">Check in before studying and plan time for both work and rest.</span></p></div>
+          </article>
+          <article class="case case-work">
+            <img src="assets/b27496e2db0cdfb67509bc03feaee17d.png" width="2476" height="3301" loading="lazy" alt="办公桌前工作的女性">
+            <div class="case-copy"><p class="eyebrow" lang="en">02 / Work</p><h3>为工作找到自己的步调</h3><p>在忙碌的一天中停下来看看状态，灵活调整任务节奏。<span class="english" lang="en">Pause during a busy day and adapt your schedule to your needs.</span></p></div>
+          </article>
+        </div>
+        <div class="context-strip">
+          <img src="assets/dd9ecb8b943f3d703534097ad5fb10f4.png" width="864" height="1536" loading="lazy" alt="学习与工作中日常状态的场景展示">
+          <img src="assets/3b528d8c169862999de8bdeb217efb72.png" width="864" height="1536" loading="lazy" alt="佩戴 Neurogin 头环的品牌形象">
+        </div>
+      </div>
+    </section>
 
-      h1 {
-        margin: 0;
-        color: #123967;
-        font-size: clamp(2.25rem, 6vw, 4.5rem);
-        font-weight: 700;
-        letter-spacing: 0.18em;
-        line-height: 1.15;
-        text-align: center;
-      }
-
-      main {
-        width: min(100% - 40px, 1240px);
-        margin: 0 auto;
-        padding: 12px 0 64px;
-      }
-
-      .gallery {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: start;
-        gap: 24px;
-      }
-
-      figure {
-        overflow: hidden;
-        margin: 0;
-        border: 1px solid rgb(30 78 128 / 9%);
-        border-radius: 18px;
-        background: #fff;
-        box-shadow: 0 12px 34px rgb(30 78 128 / 8%);
-      }
-
-      img {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-
-      @media (max-width: 700px) {
-        header {
-          min-height: 132px;
-          padding: 32px 20px 24px;
-        }
-
-        main {
-          width: min(100% - 28px, 560px);
-          padding-top: 8px;
-        }
-
-        .gallery {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 18px;
-        }
-
-        figure {
-          border-radius: 14px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <h1>佳脑源</h1>
-    </header>
-    <main>
-      <section class="gallery" aria-label="佳脑源团队与产品图片">
-        <figure>
-          <img src="assets/3b528d8c169862999de8bdeb217efb72.png" alt="Neurogin 品牌形象与智能脑环佩戴展示" fetchpriority="high">
-        </figure>
-        <figure>
-          <img src="assets/2a04b1b62867468882979cc9db73b5f4.png" alt="智能脑电头环产品介绍与技术特点" loading="lazy">
-        </figure>
-        <figure>
-          <img src="assets/7288b7ff5e0a59b693dd612bf474cb67.jpg" alt="Neurogin 脑电采集头环产品细节" loading="lazy">
-        </figure>
-        <figure>
-          <img src="assets/245182993890fc90d1837bb2c5a7372f.png" alt="配套应用界面与专注训练功能展示" loading="lazy">
-        </figure>
-        <figure>
-          <img src="assets/6ce53dfb27005036361c2f7c96d3983e.png" alt="通过脑态检测与调节，为学习和工作做好准备" loading="lazy">
-        </figure>
-        <figure>
-          <img src="assets/2ad94676aacd61c95f9cde584d77e927.png" alt="根据脑态报告调整学习节奏与专注状态" loading="lazy">
-        </figure>
-        <figure>
-          <img src="assets/b27496e2db0cdfb67509bc03feaee17d.png" alt="依据脑状态科学规划办公节奏" loading="lazy">
-        </figure>
-        <figure>
-          <img src="assets/dd9ecb8b943f3d703534097ad5fb10f4.png" alt="学习与工作中常见的专注和效率困扰" loading="lazy">
-        </figure>
-        <figure>
-          <img src="assets/1a506419c0c16d5b6ee878d0beff8134.png" alt="用户佩戴 Neurogin 智能脑环的形象图" loading="lazy">
-        </figure>
-        <figure>
-          <img src="assets/b45bd738c6b7afe404481fbb7250b4ac.png" alt="脑电采集头环规格参数表" loading="lazy">
-        </figure>
-      </section>
-    </main>
-  </body>
+    <section class="section" id="specifications">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow" lang="en">The details</p>
+          <h2>产品规格，一目了然。</h2>
+          <p lang="en">Everything you need to know about NR01.</p>
+        </div>
+        <div class="spec-layout">
+          <table>
+            <caption>NR01 脑电采集头环 <span lang="en">/ EEG acquisition headband</span></caption>
+            <tbody>
+              <tr><th scope="row">产品型号 <span lang="en">/ Model</span></th><td>NR01</td></tr>
+              <tr><th scope="row">信号通道 <span lang="en">/ Channels</span></th><td>双通道 <span lang="en">/ Dual channel</span></td></tr>
+              <tr><th scope="row">采样率 <span lang="en">/ Sampling rate</span></th><td>512Hz</td></tr>
+              <tr><th scope="row">信号带宽 <span lang="en">/ Bandwidth</span></th><td>1–40Hz</td></tr>
+              <tr><th scope="row">输入阻抗 <span lang="en">/ Input impedance</span></th><td>&gt;100 MΩ</td></tr>
+              <tr><th scope="row">通信方式 <span lang="en">/ Connectivity</span></th><td>Bluetooth BLE 5.3</td></tr>
+              <tr><th scope="row">适配系统 <span lang="en">/ Compatibility</span></th><td>iOS / Android（微信小程序 <span lang="en">/ WeChat mini program</span>）</td></tr>
+              <tr><th scope="row">整机净重 <span lang="en">/ Net weight</span></th><td>85g</td></tr>
+              <tr><th scope="row">电池 <span lang="en">/ Battery</span></th><td>内置 300mAh 可充电锂电池 <span lang="en">/ Built-in rechargeable lithium battery</span></td></tr>
+              <tr><th scope="row">连续续航 <span lang="en">/ Battery life</span></th><td>约 15 小时 <span lang="en">/ Approx. 15 hours</span></td></tr>
+              <tr><th scope="row">充电 <span lang="en">/ Charging</span></th><td>约 40 分钟，USB-C <span lang="en">/ Approx. 40 minutes, USB-C</span></td></tr>
+              <tr><th scope="row">工作环境 <span lang="en">/ Operating environment</span></th><td>10–40°C；20–80% 湿度（非冷凝）<br><span lang="en">20–80% humidity (non-condensing)</span></td></tr>
+              <tr><th scope="row">充电环境 <span lang="en">/ Charging environment</span></th><td>0–45°C</td></tr>
+              <tr><th scope="row">材质 <span lang="en">/ Materials</span></th><td>ABS 外壳、织物头带、不锈钢 / Ag/AgCl 电极<br><span lang="en">ABS housing, fabric headband, stainless steel / Ag/AgCl electrodes</span></td></tr>
+              <tr><th scope="row">制造商 <span lang="en">/ Manufacturer</span></th><td>四川新源生物电子科技有限公司</td></tr>
+              <tr><th scope="row">包装清单 <span lang="en">/ In the box</span></th><td>采集主机 ×1、织物头带 ×1 套、产品说明书 ×1<br><span lang="en">Acquisition unit ×1, fabric headband ×1 set, user manual ×1</span></td></tr>
+            </tbody>
+          </table>
+          <img class="spec-image" src="assets/b45bd738c6b7afe404481fbb7250b4ac.png" width="864" height="1536" loading="lazy" alt="NR01 产品规格参数原图">
+        </div>
+      </div>
+    </section>
+    <section class="closing">
+      <div class="wrap closing-inner">
+        <div><p class="eyebrow" lang="en">Neurogin NR01</p><h2>从了解自己开始。</h2><p>佳脑源，陪伴每一天的自我探索。<br><span lang="en">A little insight, for the rhythm of your day.</span></p></div>
+        <img src="assets/3b528d8c169862999de8bdeb217efb72.png" width="864" height="1536" loading="lazy" alt="Neurogin 头环佩戴者的品牌形象">
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>佳脑源 · Neurogin NR01</div>
+      <nav class="footer-nav" aria-label="页脚导航 Footer navigation">
+        <a href="#product">产品 Product</a><a href="#capabilities">特点 Features</a><a href="#workflow">使用 How it works</a><a href="#use-cases">场景 Use cases</a><a href="#specifications">规格 Specs</a>
+      </nav>
+    </div>
+  </footer>
+</body>
 </html>
