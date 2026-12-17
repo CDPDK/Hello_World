@@ -127,6 +127,9 @@
       .feature { padding: 18px; }
       .feature h3 { font-size: 16px; }
       .feature-image { min-height: 260px; }
+      .workflow-grid { grid-template-columns: minmax(0, 1fr); }
+      .workflow-grid > *, .workflow-images img { min-width: 0; }
+      .workflow-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .workflow-images img:last-child { transform: none; }
       .case img { height: 260px; }
       .context-strip img { height: 120px; }
