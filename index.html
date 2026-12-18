@@ -65,15 +65,16 @@
     .feature h3 { margin-bottom: 8px; font-size: 18px; }
     .feature p { margin-bottom: 0; color: #617b78; font-size: 13px; line-height: 1.65; }
     .workflow-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 45px; align-items: center; }
-    .workflow-grid > *, .workflow-images img { min-width: 0; }
+    .workflow-grid > *, .workflow-images > * { min-width: 0; }
     .steps { display: grid; gap: 0; padding: 0; list-style: none; counter-reset: step; }
     .steps li { position: relative; padding: 0 0 24px 52px; counter-increment: step; }
     .steps li::before { content: "0" counter(step); position: absolute; left: 0; top: 0; color: #278b83; font-size: 13px; font-weight: 800; }
     .steps h3 { margin-bottom: 5px; font-size: 18px; }
     .steps p { margin: 0; color: #617b78; font-size: 14px; line-height: 1.7; }
     .workflow-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: center; }
-    .workflow-images img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 18px; background: #eaf3f0; }
-    .workflow-images img:last-child { transform: translateY(28px); }
+    .workflow-image-frame { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 18px; background: #eaf3f0; }
+    .workflow-images img { width: 100%; height: 100%; object-fit: cover; }
+    .workflow-image-frame:last-child { transform: translateY(28px); }
     .use-cases { background: #f0f5f4; }
     .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .case { overflow: hidden; border-radius: 20px; background: white; }
@@ -129,9 +130,9 @@
       .feature h3 { font-size: 16px; }
       .feature-image { min-height: 260px; }
       .workflow-grid { grid-template-columns: minmax(0, 1fr); }
-      .workflow-grid > *, .workflow-images img { min-width: 0; }
+      .workflow-grid > *, .workflow-images > * { min-width: 0; }
       .workflow-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .workflow-images img:last-child { transform: none; }
+      .workflow-image-frame:last-child { transform: none; }
       .case img { height: 260px; }
       .context-strip img { height: 120px; }
       .spec-image { max-width: 300px; margin: 0 auto; }
@@ -180,8 +181,8 @@
         </div>
         <div class="hero-image">
           <picture>
-            <source media="(max-width: 600px)" srcset="assets/1a506419c0c16d5b6ee878d0beff8134.png" width="321" height="321">
-            <img src="assets/7288b7ff5e0a59b693dd612bf474cb67.jpg" width="2217" height="2956" alt="Neurogin NR01 脑电采集头环" fetchpriority="high">
+            <source media="(max-width: 600px)" srcset="assets/1a506419c0c16d5b6ee878d0beff8134.webp" width="480" height="480">
+            <img src="assets/7288b7ff5e0a59b693dd612bf474cb67.webp" width="1100" height="1466" alt="Neurogin NR01 脑电采集头环" loading="eager" decoding="async" fetchpriority="high">
           </picture>
         </div>
       </div>
@@ -195,7 +196,7 @@
           <p>从信号采集到手机连接，NR01 将所需功能集于轻巧的头环之中。<span class="english" lang="en">Thoughtful hardware for capturing signals and connecting to your phone.</span></p>
         </div>
         <div class="feature-layout">
-          <div class="feature-image"><img src="assets/2a04b1b62867468882979cc9db73b5f4.png" width="2971" height="5061" loading="lazy" alt="NR01 脑电头环产品与功能介绍"></div>
+          <div class="feature-image"><img src="assets/2a04b1b62867468882979cc9db73b5f4.webp" width="960" height="1636" loading="lazy" decoding="async" alt="NR01 脑电头环产品与功能介绍"></div>
           <div class="feature-grid">
             <article class="feature"><span class="number">01 / SIGNAL</span><h3>512Hz 双通道采集</h3><p>同步双通道，1–40Hz 信号带宽，输入阻抗 &gt;100 MΩ。<br><span lang="en">Synchronized dual channels, 1–40Hz bandwidth.</span></p></article>
             <article class="feature"><span class="number">02 / CONTACT</span><h3>Ag/AgCl 干电极</h3><p>搭配织物头带，轻巧佩戴，整机净重 85g。<br><span lang="en">Dry electrodes and an 85g lightweight design.</span></p></article>
@@ -220,8 +221,8 @@
           </ol>
         </div>
         <div class="workflow-images">
-          <img src="assets/245182993890fc90d1837bb2c5a7372f.png" width="864" height="1536" loading="lazy" alt="佩戴 Neurogin 头环及配套小程序界面展示">
-          <img src="assets/6ce53dfb27005036361c2f7c96d3983e.png" width="2475" height="4401" loading="lazy" alt="脑状态报告与日常记录流程示意">
+          <div class="workflow-image-frame"><img src="assets/245182993890fc90d1837bb2c5a7372f.webp" width="640" height="1138" loading="lazy" decoding="async" alt="佩戴 Neurogin 头环及配套小程序界面展示"></div>
+          <div class="workflow-image-frame"><img src="assets/6ce53dfb27005036361c2f7c96d3983e.webp" width="1100" height="1957" loading="lazy" decoding="async" alt="脑状态报告与日常记录流程示意"></div>
         </div>
       </div>
     </section>
@@ -235,17 +236,17 @@
         </div>
         <div class="case-grid">
           <article class="case case-study">
-            <img src="assets/2ad94676aacd61c95f9cde584d77e927.png" width="2476" height="4401" loading="lazy" alt="学生在书桌前学习的场景">
+            <img src="assets/2ad94676aacd61c95f9cde584d77e927.webp" width="1000" height="1778" loading="lazy" decoding="async" alt="学生在书桌前学习的场景">
             <div class="case-copy"><p class="eyebrow" lang="en">01 / Study</p><h3>给学习留一点觉察</h3><p>学习前记录状态，结合报告与自身感受，安排学习和休息。<span class="english" lang="en">Check in before studying and plan time for both work and rest.</span></p></div>
           </article>
           <article class="case case-work">
-            <img src="assets/b27496e2db0cdfb67509bc03feaee17d.png" width="2476" height="3301" loading="lazy" alt="办公桌前工作的女性">
+            <img src="assets/b27496e2db0cdfb67509bc03feaee17d.webp" width="1000" height="1333" loading="lazy" decoding="async" alt="办公桌前工作的女性">
             <div class="case-copy"><p class="eyebrow" lang="en">02 / Work</p><h3>为工作找到自己的步调</h3><p>在忙碌的一天中停下来看看状态，灵活调整任务节奏。<span class="english" lang="en">Pause during a busy day and adapt your schedule to your needs.</span></p></div>
           </article>
         </div>
         <div class="context-strip">
-          <img src="assets/dd9ecb8b943f3d703534097ad5fb10f4.png" width="864" height="1536" loading="lazy" alt="学习与工作中日常状态的场景展示">
-          <img src="assets/3b528d8c169862999de8bdeb217efb72.png" width="864" height="1536" loading="lazy" alt="佩戴 Neurogin 头环的品牌形象">
+          <img src="assets/dd9ecb8b943f3d703534097ad5fb10f4.webp" width="640" height="1138" loading="lazy" decoding="async" alt="学习与工作中日常状态的场景展示">
+          <img src="assets/3b528d8c169862999de8bdeb217efb72.webp" width="640" height="1138" loading="lazy" decoding="async" alt="佩戴 Neurogin 头环的品牌形象">
         </div>
       </div>
     </section>
@@ -279,14 +280,14 @@
               <tr><th scope="row">包装清单 <span lang="en">/ In the box</span></th><td>采集主机 ×1、织物头带 ×1 套、产品说明书 ×1<br><span lang="en">Acquisition unit ×1, fabric headband ×1 set, user manual ×1</span></td></tr>
             </tbody>
           </table>
-          <img class="spec-image" src="assets/b45bd738c6b7afe404481fbb7250b4ac.png" width="864" height="1536" loading="lazy" alt="NR01 产品规格参数原图">
+          <img class="spec-image" src="assets/b45bd738c6b7afe404481fbb7250b4ac.webp" width="640" height="1138" loading="lazy" decoding="async" alt="NR01 产品规格参数原图">
         </div>
       </div>
     </section>
     <section class="closing">
       <div class="wrap closing-inner">
         <div><p class="eyebrow" lang="en">Neurogin NR01</p><h2>从了解自己开始。</h2><p>佳脑源，陪伴每一天的自我探索。<br><span lang="en">A little insight, for the rhythm of your day.</span></p></div>
-        <img src="assets/3b528d8c169862999de8bdeb217efb72.png" width="864" height="1536" loading="lazy" alt="Neurogin 头环佩戴者的品牌形象">
+        <img src="assets/3b528d8c169862999de8bdeb217efb72.webp" width="640" height="1138" loading="lazy" decoding="async" alt="Neurogin 头环佩戴者的品牌形象">
       </div>
     </section>
   </main>
