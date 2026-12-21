@@ -72,7 +72,7 @@
     .steps h3 { margin-bottom: 5px; font-size: 18px; }
     .steps p { margin: 0; color: #617b78; font-size: 14px; line-height: 1.7; }
     .workflow-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: center; }
-    .workflow-image-frame { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 18px; background: #eaf3f0; }
+    .workflow-image-frame { aspect-ratio: 7 / 10; overflow: hidden; border-radius: 18px; background: #eaf3f0; }
     .workflow-images img { width: 100%; height: 100%; object-fit: cover; }
     .workflow-image-frame:last-child { transform: translateY(28px); }
     .use-cases { background: #f0f5f4; }
@@ -85,7 +85,7 @@
     .case-copy h3 { margin-bottom: 8px; font-size: 23px; }
     .case-copy p { margin-bottom: 0; color: #617b78; line-height: 1.7; }
     .context-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
-    .context-strip img { width: 100%; height: 180px; object-fit: cover; object-position: center bottom; border-radius: 16px; }
+    .context-strip img { width: 100%; height: 320px; object-fit: cover; object-position: center; border-radius: 16px; }
     .spec-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 45px; align-items: start; }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; line-height: 1.6; }
     caption { padding-bottom: 15px; color: #5b7774; text-align: left; }
@@ -134,7 +134,8 @@
       .workflow-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .workflow-image-frame:last-child { transform: none; }
       .case img { height: 260px; }
-      .context-strip img { height: 120px; }
+      .context-strip img { height: 240px; }
+      .context-strip img:last-child { object-position: center 25%; }
       .spec-image { max-width: 300px; margin: 0 auto; }
       th, td { padding: 12px 6px; font-size: 13px; overflow-wrap: anywhere; }
       .closing-inner { padding: 30px; }
