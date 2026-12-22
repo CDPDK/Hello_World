@@ -73,19 +73,16 @@
     .steps p { margin: 0; color: #617b78; font-size: 14px; line-height: 1.7; }
     .workflow-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: center; }
     .workflow-image-frame { aspect-ratio: 7 / 10; overflow: hidden; border-radius: 18px; background: #eaf3f0; }
-    .workflow-images img { width: 100%; height: 100%; object-fit: cover; }
+    .workflow-images img { width: 100%; height: 100%; object-fit: contain; }
     .workflow-image-frame:last-child { transform: translateY(28px); }
     .use-cases { background: #f0f5f4; }
     .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .case { overflow: hidden; border-radius: 20px; background: white; }
-    .case img { width: 100%; height: 320px; object-fit: cover; }
-    .case-study img { object-position: center bottom; }
-    .case-work img { object-position: center 56%; }
+    .case figure { display: flex; align-items: center; justify-content: center; height: clamp(360px, 42vw, 560px); margin: 0; overflow: hidden; background: #eaf3f0; }
+    .case img { width: auto; max-width: 100%; height: auto; max-height: 100%; object-fit: contain; }
     .case-copy { padding: 28px; }
     .case-copy h3 { margin-bottom: 8px; font-size: 23px; }
     .case-copy p { margin-bottom: 0; color: #617b78; line-height: 1.7; }
-    .context-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
-    .context-strip img { width: 100%; height: 320px; object-fit: cover; object-position: center; border-radius: 16px; }
     .spec-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 45px; align-items: start; }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; line-height: 1.6; }
     caption { padding-bottom: 15px; color: #5b7774; text-align: left; }
@@ -133,9 +130,7 @@
       .workflow-grid > *, .workflow-images > * { min-width: 0; }
       .workflow-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .workflow-image-frame:last-child { transform: none; }
-      .case img { height: 260px; }
-      .context-strip img { height: 240px; }
-      .context-strip img:last-child { object-position: center 25%; }
+      .case figure { height: clamp(300px, 92vw, 420px); }
       .spec-image { max-width: 300px; margin: 0 auto; }
       th, td { padding: 12px 6px; font-size: 13px; overflow-wrap: anywhere; }
       .closing-inner { padding: 30px; }
@@ -237,17 +232,13 @@
         </div>
         <div class="case-grid">
           <article class="case case-study">
-            <img src="assets/2ad94676aacd61c95f9cde584d77e927.webp" width="1000" height="1778" loading="lazy" decoding="async" alt="学生在书桌前学习的场景">
+            <figure><img src="assets/2ad94676aacd61c95f9cde584d77e927.webp" width="1000" height="1778" loading="lazy" decoding="async" alt="学生在书桌前学习的场景"></figure>
             <div class="case-copy"><p class="eyebrow" lang="en">01 / Study</p><h3>给学习留一点觉察</h3><p>学习前记录状态，结合报告与自身感受，安排学习和休息。<span class="english" lang="en">Check in before studying and plan time for both work and rest.</span></p></div>
           </article>
           <article class="case case-work">
-            <img src="assets/b27496e2db0cdfb67509bc03feaee17d.webp" width="1000" height="1333" loading="lazy" decoding="async" alt="办公桌前工作的女性">
+            <figure><img src="assets/b27496e2db0cdfb67509bc03feaee17d.webp" width="1000" height="1333" loading="lazy" decoding="async" alt="办公桌前工作的女性"></figure>
             <div class="case-copy"><p class="eyebrow" lang="en">02 / Work</p><h3>为工作找到自己的步调</h3><p>在忙碌的一天中停下来看看状态，灵活调整任务节奏。<span class="english" lang="en">Pause during a busy day and adapt your schedule to your needs.</span></p></div>
           </article>
-        </div>
-        <div class="context-strip">
-          <img src="assets/dd9ecb8b943f3d703534097ad5fb10f4.webp" width="640" height="1138" loading="lazy" decoding="async" alt="学习与工作中日常状态的场景展示">
-          <img src="assets/3b528d8c169862999de8bdeb217efb72.webp" width="640" height="1138" loading="lazy" decoding="async" alt="佩戴 Neurogin 头环的品牌形象">
         </div>
       </div>
     </section>
